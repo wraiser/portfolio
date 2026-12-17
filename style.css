@@ -486,6 +486,11 @@ ol {
   object-fit: cover;
 }
 
+.hero__visual--product img,
+.work-card__visual--top img {
+  object-position: top center;
+}
+
 .hero__visual figcaption {
   position: absolute;
   right: 16px;
