@@ -108,7 +108,7 @@ import { calculateRoi, sanitiseCampaignValue } from './business-tools.js';
   if (directEmail) {
     const subject = `[${campaignLabel}] 7日間試作の相談`;
     const body = [
-      '細井 京介 様',
+      'Wraiser 様',
       '',
       '7日間試作について相談します。分かる範囲で以下を記載します。',
       '',
