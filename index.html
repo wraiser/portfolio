@@ -367,6 +367,56 @@
             <article class="work-card" data-reveal>
               <div class="work-card__visual">
                 <img
+                  src="assets/personal-ai-workspace-preview.png"
+                  alt="個人AIワークスペースのデスクトップ画面。会話一覧、雲のマスコット、クイックアクションを表示"
+                  width="1440"
+                  height="1080"
+                  loading="lazy"
+                />
+                <span class="result-badge">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  INTERACTIVE DEMO
+                </span>
+                <span class="work-card__number">PERSONAL BUILD</span>
+              </div>
+
+              <div class="work-card__body">
+                <div class="work-card__title-row">
+                  <p>Personal AI Workspace</p>
+                  <h3>個人AI<br />ワークスペース</h3>
+                </div>
+
+                <dl class="case-details">
+                  <div>
+                    <dt><span>01</span>課題</dt>
+                    <dd>Mac常駐の個人AIエージェントを汎用チャットで操作すると、モデル切替がコマンド頼みになり、長い出力やツールログが読みにくく、タブも増えやすかった。MacBook AirとiPhoneの両方で、軽い専用画面が必要だった。</dd>
+                  </div>
+                  <div>
+                    <dt><span>02</span>実装</dt>
+                    <dd>HTML / CSS / JavaScriptのPWA、軽量なPythonローカルサーバー、SQLite保存で専用UIを構築。autoと手動のモデル切替、失敗時のフォールバック表示、SSEによる進捗配信、MCPとMac操作ログの表示を実装。</dd>
+                  </div>
+                  <div class="case-result">
+                    <dt><span>03</span>成果</dt>
+                    <dd>Dockとホーム画面から単独起動できる作業画面にした。公開デモでは、架空データでモデル切替、進捗表示、フォールバック、ライト／ダークを操作できます。</dd>
+                  </div>
+                </dl>
+
+                <ul class="tech-list" aria-label="使用技術" role="list">
+                  <li>自主制作（個人開発）</li>
+                  <li>PWA</li>
+                  <li>HTML / CSS / JavaScript</li>
+                  <li>Python</li>
+                  <li>SQLite</li>
+                  <li>SSE</li>
+                </ul>
+                <a class="case-link" href="demos/personal-ai-workspace/" target="_blank" rel="noopener">操作デモを開く <span aria-hidden="true">↗</span></a>
+                <a class="case-link" href="cases/personal-ai-workspace/">事例ページを見る <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="work-card" data-reveal>
+              <div class="work-card__visual">
+                <img
                   src="assets/gas-inventory-automation-preview.svg"
                   alt="架空データの買取台帳イメージ。滞留日数で行を色分けし、入力ミスを検証結果に表示"
                   width="1200"

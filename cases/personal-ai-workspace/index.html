@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="MacとiPhone向け個人AIエージェントUIの自主制作事例。PWA、モデル切替、SSEによる進捗表示、私設VPN前提のアクセス制限をまとめています。" />
+    <title>Personal AI Workspace｜個人AIエージェントUI 事例</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <header class="case-header">
+      <a href="../../">← PORTFOLIO</a>
+      <span>自主制作 / 個人開発</span>
+    </header>
+
+    <main id="main">
+      <section class="case-hero">
+        <p class="kicker">PERSONAL AI WORKSPACE / INDEPENDENT BUILD</p>
+        <h1>汎用チャットの操作感を、<br />専用の作業画面へ。</h1>
+        <p class="case-hero__lead">Macに常駐する個人用AIエージェントを、MacBook AirとiPhoneから軽く扱える専用UIとして作り直した自主制作です。自分用の作業環境として設計・実装しました。</p>
+        <div class="case-hero__actions">
+          <a class="button button--primary" href="../../demos/personal-ai-workspace/">操作デモを開く →</a>
+          <a class="text-link" href="#comparison">改善内容を見る ↓</a>
+        </div>
+      </section>
+
+      <section class="case-meta" aria-label="プロジェクトの位置づけ">
+        <div><span>TYPE</span><strong>自主制作（個人開発）</strong></div>
+        <div><span>TARGET</span><strong>自分用 / Mac と iPhone</strong></div>
+        <div><span>SCOPE</span><strong>PWA UI・進捗表示・権限制御</strong></div>
+        <div><span>STACK</span><strong>HTML / CSS / JS / Python / SQLite</strong></div>
+      </section>
+
+      <section class="problem-section section-grid">
+        <header><p class="kicker">01 / PROBLEM</p><h2>エージェントは動くのに、<br />毎日の操作が重い。</h2></header>
+        <div class="problem-list">
+          <article><span>01</span><h3>モデル切替がコマンド頼み</h3><p>汎用チャットでは、モデル変更のたびにスラッシュコマンドを打つ必要があり、デスクトップでもモバイルでも手が止まる。</p></article>
+          <article><span>02</span><h3>長い出力とログが読みにくい</h3><p>返答本文、ツール実行、Mac操作のログが同じ流れに混ざり、どこまで進んだか追いづらい。</p></article>
+          <article><span>03</span><h3>ブラウザタブが増える</h3><p>確認用の画面やチャットをタブで開くほど、作業机が散らかり、専用アプリとして呼び出せない。</p></article>
+          <article><span>04</span><h3>端末ごとの使い勝手が違う</h3><p>MacBook Air（M1）とiPhoneの両方で、同じエージェントを軽い操作感で使いたかった。</p></article>
+        </div>
+      </section>
+
+      <section class="comparison" id="comparison">
+        <header><p class="kicker">02 / BEFORE &amp; AFTER</p><h2>毎日触る操作用の画面を、<br />専用に用意する。</h2></header>
+        <div class="comparison-table" role="table" aria-label="改善前後の比較">
+          <div class="comparison-row comparison-row--head" role="row"><span role="columnheader">場面</span><span role="columnheader">汎用チャット</span><span role="columnheader">専用UI</span></div>
+          <div class="comparison-row" role="row"><strong role="cell">起動</strong><p role="cell">チャットアプリやブラウザタブを探す</p><p role="cell">MacのDock、iPhoneのホーム画面から単独起動</p></div>
+          <div class="comparison-row" role="row"><strong role="cell">モデル</strong><p role="cell">スラッシュコマンドで切り替える</p><p role="cell">autoと手動切替を画面上のセグメントで選ぶ</p></div>
+          <div class="comparison-row" role="row"><strong role="cell">進捗</strong><p role="cell">長い本文とログが一度に届く</p><p role="cell">選定・思考・ツール・フォールバックを順に表示</p></div>
+          <div class="comparison-row" role="row"><strong role="cell">モバイル</strong><p role="cell">汎用UIのまま狭い画面で読む</p><p role="cell">100dvhとセーフエリアを前提にしたPWA</p></div>
+        </div>
+      </section>
+
+      <section class="solution-section section-grid">
+        <header><p class="kicker">03 / PRODUCT</p><h2>必要な操作だけを残した、<br />軽い専用クライアント。</h2></header>
+        <div>
+          <ul class="feature-list">
+            <li><span>01</span><div><strong>PWAとしてインストール</strong><p>HTML / CSS / JavaScriptのフロントと、軽量なPythonローカルサーバー、SQLite保存で構成。Electronのような数百MB級の枠を使わず、数MB程度のフットプリントに抑えています。</p></div></li>
+            <li><span>02</span><div><strong>複数モデルの選定とフォールバック</strong><p>autoによる自動選定と、複数プロバイダの手動切替に対応。主系統が拒否または失敗したときは代替へ切り替え、`Model A → Model B` のような控えめなバッジで示します。</p></div></li>
+            <li><span>03</span><div><strong>SSEで進捗を逐次表示</strong><p>`POST /api/chat/stream` から、routing / thinking / tool / fallback / done の段階、ツールとMac操作のログ、返答の断片を受け取ります。MCPは5サーバー・76ツールと、ローカルのMac操作を扱います。</p></div></li>
+            <li><span>04</span><div><strong>状態が分かるマスコット</strong><p>紫と黒の画面に、idle / thinking / working / fallback / done の5状態を持つSVGの雲マスコットを置き、処理中かどうかを本文より先に伝えます。</p></div></li>
+          </ul>
+          <a class="demo-card" href="../../demos/personal-ai-workspace/">
+            <span>INTERACTIVE DEMO</span>
+            <strong>架空データで操作する</strong>
+            <small>クイックアクション、モデル切替、ライト／ダーク、模擬SSE</small>
+            <b aria-hidden="true">↗</b>
+          </a>
+        </div>
+      </section>
+
+      <section class="scope-section" aria-labelledby="arch-title">
+        <header><p class="kicker">04 / ARCHITECTURE</p><h2 id="arch-title">画面は薄く、<br />判断と実行はMac側へ。</h2></header>
+        <div class="arch-flow">
+          <article><span>01 UI</span><div><h3>PWAクライアント</h3><p>会話、モデル切替、進捗、入力欄を担当。MacではSafari / ChromeからDockアプリとして、iPhoneではホーム画面アプリとして使います。</p></div></article>
+          <article><span>02 LOCAL</span><div><h3>Pythonローカルサーバー</h3><p>チャット要求を受け、SSEで段階と本文を返します。会話の保存はSQLiteです。</p></div></article>
+          <article><span>03 AGENT</span><div><h3>Mac常駐エージェント</h3><p>モデル選定、フォールバック、MCPツール、ローカルのMac操作を実行します。UIはその経過を隠さず表示します。</p></div></article>
+          <article><span>04 ACCESS</span><div><h3>私設経路だけを通す</h3><p>iPhoneからは個人用のメッシュVPN経由で接続し、サーバー側でループバックと私設VPN帯だけを許可します。それ以外はHTTP 403です。</p></div></article>
+        </div>
+      </section>
+
+      <section class="scope-section" aria-labelledby="iterate-title">
+        <header><p class="kicker">05 / UI ITERATION</p><h2 id="iterate-title">v1からv4まで、<br />読む幅と状態表示を詰めた。</h2></header>
+        <div class="iterate-list">
+          <article><span>V1</span><h3>会話できること</h3><p>まずは専用画面からエージェントへ依頼できる骨格を置き、汎用チャットとの差を確認しました。</p></article>
+          <article><span>V2</span><h3>進捗を分けて見せる</h3><p>思考中とツール実行を本文から分け、長いログを追いやすい形へ寄せました。</p></article>
+          <article><span>V3</span><h3>MacとiPhoneの制約</h3><p>単独起動、狭い画面、セーフエリア、日本語入力中の誤送信防止を画面側の条件として入れました。</p></article>
+          <article><span>V4</span><h3>現行の見た目と動き</h3><p>背景 `#09090D`、アクセント `#8B6FE8`、すりガラス面、8pxの間隔、本文幅760px。マスコット5状態と、意味のある短い動きだけを残しています。</p></article>
+        </div>
+      </section>
+
+      <section class="scope-section" aria-labelledby="motion-title">
+        <header><p class="kicker">06 / MOTION &amp; SECURITY</p><h2 id="motion-title">今何が起きているかを、<br />短い動きで示す。</h2></header>
+        <div class="scope-grid">
+          <article>
+            <h3>残したマイクロインタラクション</h3>
+            <ul>
+              <li>サイドバーの200msの開閉</li>
+              <li>モデル切替のスライドするピル</li>
+              <li>実行中ツール行の左端プログレス</li>
+              <li>返答のフェードイン</li>
+              <li>入力欄フォーカス時の影</li>
+              <li>画像ドロップ時の控えめなベール</li>
+            </ul>
+          </article>
+          <article>
+            <h3>軽さとアクセス制限</h3>
+            <ul>
+              <li>Electronを使わないPWA構成</li>
+              <li>iPhoneは `100dvh` と `safe-area-inset-*` に対応</li>
+              <li>IME変換中はEnterで送らない</li>
+              <li>接続元はループバックと私設VPN帯のみ</li>
+              <li>許可外のLAN / 外部IPは403</li>
+              <li>公開デモはバックエンドなしの静的再現</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="scope-section" aria-labelledby="screens-title">
+        <header><p class="kicker">07 / SCREENS</p><h2 id="screens-title">デスクトップとモバイルで、<br />同じ作業画面を使う。</h2></header>
+        <div class="shot-grid">
+          <figure class="shot-card">
+            <img src="../../assets/personal-ai-workspace-desktop.png" alt="Personal AI Workspaceのデスクトップ画面。会話一覧、雲のマスコット、クイックアクションを表示" width="1440" height="1080" loading="lazy" />
+            <figcaption><span>01 / DESKTOP</span><strong>広い画面では、会話一覧と本文を並べる。</strong><p>左に会話、中央に760px幅の作業領域、下にモデル切替付きの入力欄を置いています。表示はデモ用の架空データです。</p></figcaption>
+          </figure>
+          <figure class="shot-card shot-card--mobile">
+            <img src="../../assets/personal-ai-workspace-mobile.png" alt="Personal AI Workspaceのモバイル画面。マスコットと4つのクイックアクションを表示" width="780" height="1688" loading="lazy" />
+            <figcaption><span>02 / MOBILE</span><strong>iPhoneでは、ホーム画面アプリとして使う。</strong><p>狭い画面でもクイックアクションと入力欄を先に触れる配置にし、セーフエリアを確保しています。</p></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="../../assets/personal-ai-workspace-fallback.png" alt="フォールバック中の画面。Model AからModel Bへの切替とツールログを表示" width="1440" height="1080" loading="lazy" />
+            <figcaption><span>03 / FALLBACK</span><strong>切替が起きたことを、隠さず小さく出す。</strong><p>主系統から代替モデルへ移ったときは、マスコットの状態と `Model A → Model B` のバッジで示します。</p></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="../../assets/personal-ai-workspace-done.png" alt="返答完了後の画面。ツールログと整形された返答を表示" width="1440" height="1080" loading="lazy" />
+            <figcaption><span>04 / DONE</span><strong>ツールログのあとに、本文を読む。</strong><p>実行したツール行を残したまま返答を表示し、完了時はマスコットの目を笑顔に切り替えます。</p></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-cta">
+        <p class="kicker">TRY THE STATIC DEMO</p>
+        <h2>公開デモで、<br />操作の流れを確認できます。</h2>
+        <p>GitHub Pages上のデモは静的な再現です。実際のモデル呼び出し、MCP、Mac操作、VPN接続は行いません。クイックアクションを押し、autoのまま送ると、思考、ツール進捗、フォールバック、返答、完了までの表示を確認できます。</p>
+        <a class="button" href="../../demos/personal-ai-workspace/">操作デモを開く →</a>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Wraiser / Personal AI Workspace Case Study</span>
+      <a href="../../">PORTFOLIO に戻る ↑</a>
+    </footer>
+  </body>
+</html>
