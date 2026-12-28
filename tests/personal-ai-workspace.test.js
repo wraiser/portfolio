@@ -41,6 +41,9 @@ test('トップページから事例とデモへ相対リンクできる', () =>
   assert.match(index, /href="demos\/personal-ai-workspace\/"/);
   assert.match(index, /src="assets\/personal-ai-workspace-preview\.png"/);
   assert.match(index, /自主制作（個人開発）/);
+  assert.match(index, /個人運用/);
+  assert.doesNotMatch(index, /導入前後/);
+  assert.doesNotMatch(index, /本番運用中/);
 });
 
 test('事例ページとデモが相互に辿れる', () => {
@@ -52,6 +55,9 @@ test('事例ページとデモが相互に辿れる', () => {
   assert.match(demoPage, /data-quick="research"/);
   assert.match(demoPage, /data-model="auto"/);
   assert.match(read('demos/personal-ai-workspace/app.js'), /Model A → Model B/);
+  assert.match(demoPage, /外部へ送信しません/);
+  assert.match(casePage, /IP制限/);
+  assert.match(casePage, /単一ユーザー/);
 });
 
 test('公開ファイルに秘密情報や実在の識別子を含めない', () => {

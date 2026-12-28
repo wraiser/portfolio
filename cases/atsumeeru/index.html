@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="社労士事務所向け資料回収SaaS「あつめーる」の企画・開発・本番運用の事例。Next.js、SQLite、Stripe、Resend、Fly.ioで構築し、公開中・E2E自動検証まで運用しています。" />
+    <meta name="description" content="社労士事務所向け資料回収SaaS「あつめーる」の自主開発事例。Next.js、SQLite、Stripe、Resend、Fly.ioで構築し、小規模に公開しています。" />
     <title>あつめーる｜社労士事務所向け 資料回収SaaS 事例</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,14 +14,14 @@
     <a class="skip-link" href="#main">本文へ移動</a>
     <header class="case-header">
       <a href="../../">← PORTFOLIO</a>
-      <span>本番運用中 / 自主開発SaaS</span>
+      <span>自主開発 / 小規模公開</span>
     </header>
 
     <main id="main">
       <section class="case-hero">
-        <p class="kicker">ATSUMEERU / LIVE B2B SAAS CASE STUDY</p>
+        <p class="kicker">ATSUMEERU / INDEPENDENT SMALL SAAS CASE STUDY</p>
         <h1>資料回収と督促を、<br />1画面にまとめる。</h1>
-        <p class="case-hero__lead">社労士事務所が顧問先から月次資料を集める流れを、依頼・提出・督促・進捗確認の1つの仕組みにまとめたSaaS「あつめーる」を企画・開発し、本番運用しています。認証、課金、メール、自動リマインドまで含む製品を、一人で設計から実装・公開まで担当しました。</p>
+        <p class="case-hero__lead">社労士事務所が顧問先から月次資料を集める流れを、依頼・提出・督促・進捗確認の1つの仕組みにまとめたSaaS「あつめーる」を自主開発し、小規模に公開しています。認証、課金、メール、リマインドまで含む製品を、一人で設計から実装・公開まで担当しました。個人で作った小規模サービスです。</p>
         <div class="case-hero__actions">
           <a class="button button--primary" href="https://atsumeeru.jp" target="_blank" rel="noopener">サービスサイトを開く →</a>
           <a class="text-link" href="https://github.com/wraiser/atsumeeru" target="_blank" rel="noopener">公開コードを見る ↗</a>
@@ -29,7 +29,7 @@
       </section>
 
       <section class="case-meta" aria-label="プロジェクトの位置づけ">
-        <div><span>TYPE</span><strong>自主開発・本番運用中</strong></div>
+        <div><span>TYPE</span><strong>自主開発・小規模公開</strong></div>
         <div><span>TARGET</span><strong>社労士事務所</strong></div>
         <div><span>SCOPE</span><strong>認証・提出・督促・課金</strong></div>
         <div><span>STACK</span><strong>Next.js / SQLite / Stripe</strong></div>
@@ -60,7 +60,7 @@
         <header><p class="kicker">03 / PRODUCT</p><h2>依頼から提出まで、<br />実際に動く製品。</h2></header>
         <div>
           <ul class="feature-list">
-            <li><span>01</span><div><strong>認証・マルチテナント</strong><p>事務所単位でデータを分離。scryptパスワード、HttpOnlyセッション、パスワード再設定、レート制限を実装。</p></div></li>
+            <li><span>01</span><div><strong>認証・事務所単位の分離</strong><p>事務所単位でデータを分離。scryptパスワード、HttpOnlyセッション、パスワード再設定、レート制限を実装。大規模向けの権限基盤ではありません。</p></div></li>
             <li><span>02</span><div><strong>顧問先・テンプレート管理</strong><p>顧問先の追加・検索・CSV一括登録、標準テンプレート5種とカスタムテンプレートに対応。</p></div></li>
             <li><span>03</span><div><strong>公開提出ページ</strong><p>顧問先はログイン不要。複数ファイル、テキスト、チェック項目をスマホから提出でき、拡張子・容量を検証。</p></div></li>
             <li><span>04</span><div><strong>進捗・督促・通知</strong><p>未提出／一部提出／期限超過／提出済みを自動判定。手動・自動リマインド、提出通知、アウトボックス再送に対応。</p></div></li>
@@ -68,7 +68,7 @@
             <li><span>06</span><div><strong>法務・LP・運用</strong><p>利用規約、プライバシーポリシー、特商法表記、料金LP、FAQ、日次cron、ヘルスチェック用スクリプトを整備。</p></div></li>
           </ul>
           <a class="demo-card" href="https://atsumeeru.jp" target="_blank" rel="noopener">
-            <span>LIVE PRODUCT</span>
+            <span>PUBLIC SMALL SAAS</span>
             <strong>あつめーるを開く</strong>
             <small>https://atsumeeru.jp</small>
             <b>↗</b>
@@ -101,17 +101,17 @@
             <h3>アプリケーション</h3>
             <ul>
               <li>Next.js 15（App Router）+ React 19 + TypeScript</li>
-              <li>SQLite（better-sqlite3 / WALモード）+ ローカルファイル保存</li>
+              <li>SQLite（better-sqlite3 / WALモード）+ ローカルファイル保存。小規模・単一サーバー前提で、複数台構成や大規模同時接続向けのRDBMSではありません</li>
               <li>自前セッション認証（HttpOnly Cookie / scrypt）</li>
               <li>Resend REST APIによるメール送信</li>
               <li>Stripe Subscriptions + Checkout + Webhook</li>
             </ul>
           </article>
           <article>
-            <h3>本番運用</h3>
+            <h3>公開と運用</h3>
             <ul>
-              <li>Fly.io 東京リージョン + Fly Volume</li>
-              <li>日次cronで自動リマインドと解約後データ削除</li>
+              <li>Fly.io 東京リージョン + Fly Volume。小規模公開向けの単一構成です</li>
+              <li>日次cronでリマインドと解約後データ削除</li>
               <li>LP、法務ページ、特商法表記、登録・ログイン導線</li>
               <li>環境変数チェック用のpreflightスクリプト</li>
               <li>秘密情報を除いたソースをGitHubで公開</li>
@@ -120,7 +120,7 @@
           <article>
             <h3>検証</h3>
             <ul>
-              <li>Puppeteer E2Eで14項目を自動検証</li>
+              <li>Puppeteer E2Eで14項目を検証。件数は確認項目数であり、利用者数や稼働率ではありません</li>
               <li>登録 → 顧問先登録 → テンプレート → 依頼 → 公開提出</li>
               <li>リマインド、提出通知、CSV入出力、権限、課金</li>
               <li>パスワード再設定、レート制限、cron認証</li>
@@ -130,8 +130,8 @@
           <article>
             <h3>営業への展開</h3>
             <ul>
-              <li>公開情報から社労士事務所100社の見込み客リストを作成</li>
-              <li>フォーム自動送信を73件実行し、ログをCSV／JSONLで管理</li>
+              <li>公開情報から社労士事務所100社の見込み客リストを作成。件数は作成したリストの件数です</li>
+              <li>フォーム送信を73件実行し、ログをCSV／JSONLで管理。件数は実施件数であり、成約数ではありません</li>
               <li>AI自動化の受託メニューとして横展開</li>
               <li>ココナラ・ランサーズ・クラウドワークスで販売中</li>
               <li>LP: atsumeeru.jp/automation</li>
